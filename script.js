@@ -10,7 +10,6 @@ let getWeather = async () => {
     }
     else {
         setTimeout(async () => {
-            
             let response = await fetch(url);
         if(response.status == 200) {
         let data = await response.json();

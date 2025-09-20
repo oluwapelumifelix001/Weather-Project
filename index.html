@@ -10,15 +10,33 @@
     <style>
         body {
             font-family: sans-serif;
-            margin: 20px;
+            margin: 0;
             background: url(./images/waterfall.png) no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+        .weather-container {
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2));
+            border-radius: 16px;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
         }
         input,
         button {
             padding: 10px;
-            margin: 5px;
+            margin: 5px 0;
         }
-
+        #cityInput {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            width: 100%;
+            max-width: 350px;
+        }
+        #cityInput::placeholder {
+            color: #eee;
+        }
         #getWeatherBtn {
             background-color: #28a745;
             color: #fff;
@@ -28,48 +46,74 @@
             font-weight: bold;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
             transition: background 0.3s, transform 0.2s;
+            width: 100%;
+            max-width: 200px;
         }
         #getWeatherBtn:hover {
             background-color: #218838;
             transform: translateY(-2px) scale(1.05);
         }
         #weatherSection {
-            background:
-                linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
             color: white;
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            margin-top: 1rem;
+        }
+        @media (max-width: 991px) {
+            .weather-container {
+                margin-top: 1rem;
+                padding: 1.5rem 0.5rem;
+            }
+            #weatherSection {
+                margin-top: 1.5rem;
+            }
+        }
+        @media (max-width: 767px) {
+            .weather-container {
+                margin-top: 1rem;
+                padding: 1rem 0.2rem;
+            }
+            #weatherSection {
+                margin-top: 1rem;
+                padding: 1rem 0.2rem;
+            }
+            h1, h2, h3 {
+                font-size: 1.3rem;
+            }
         }
     </style>
 </head>
 <body>
-    <section class="row d-flex">
-        <div class="col-7 mx-auto ">
-            <h1 class="text-light fw-bold">Flexy Weather App</h1>
-            <input type="text" id="cityInput" class="text-light" placeholder="Enter city name"
-                style="border: none; background: transparent;">
-            <button id="getWeatherBtn" onclick="getWeather()">Get Weather</button>
-            <div class="my-5">
-                <div id="error" class="text-light"></div>
-                <div class="weatherIcon">
+    <div class="container">
+        <div class="row justify-content-center align-items-start weather-container">
+            <div class="col-lg-7 col-md-10 col-12 mb-4">
+                <h1 class="text-light fw-bold text-center mb-4">Flexy Weather App</h1>
+                <div class="d-flex flex-column flex-sm-row gap-2 align-items-center justify-content-center mb-3">
+                    <input type="text" id="cityInput" class="text-light" placeholder="Enter city name">
+                    <button id="getWeatherBtn" onclick="getWeather()">Get Weather</button>
                 </div>
-                <div id="temperature" class="text-light"></div>
-                <div id="location" class="text-light"></div>
+                <div class="my-4">
+                    <div id="error" class="text-light"></div>
+                    <div class="weatherIcon"></div>
+                    <div id="temperature" class="text-light"></div>
+                    <div id="location" class="text-light"></div>
+                </div>
+            </div>
+            <div class="col-lg-5 col-md-10 col-12 mx-auto text-center text-light" id="weatherSection">
+                <h3>Weather Information</h3>
+                <div id="weatherInfo">
+                    <div class="weatherIcon"></div>
+                    <div id="description" class="text-light"></div>
+                    <div id="humidity"></div>
+                    <div id="windSpeed"></div>
+                    <div id="sunrise"></div> 
+                    <div id="pressure"></div>
+                    <div id="temp" class="text-light"></div>
+                </div>
             </div>
         </div>
-        <div class="col-4 mx-auto text-center text-light " id="weatherSection">
-            <h3>Weather Information</h3>
-            <div id="weatherInfo">
-                <div class="weatherIcon">
-                </div>
-                <div id="description" class="text-light"></div>
-                <div id="humidity"></div>
-                <div id="windSpeed"></div>
-                <div id="sunrise"></div> 
-                <div id="pressure"></div>
-                <div id="temp" class="text-light"></div>
-            </div>
-        </div>
-    </section>
+    </div>
     <script src="script.js"></script>
 </body>
-
 </html>
